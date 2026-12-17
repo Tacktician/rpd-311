@@ -40,17 +40,21 @@ itself when `AWS_ROLE_ARN` or `TF_STATE_BUCKET` is empty. Nothing in this reposi
 6. Create a GitHub environment named `production`. Add required reviewers if you want a person to approve each deploy.
 7. Merge to `main`. A cold start takes 15 to 20 minutes. Tear down with the `teardown` workflow (run it manually and type the cluster name).
 
-## What was left behind by testing
+## What testing left behind
 
-The previous owner tested the Passport kit in a personal AWS account and a throwaway Passport organization. These
-items may still exist. Delete them if they do. The names come from the test name `passport-kit-test`.
+The previous owner tested the Passport kit in a personal AWS account and a throwaway Passport organization on 2026-12-16.
+On 2026-12-17 they removed everything that the test created:
 
-- **AWS (personal account):** the S3 bucket `passport-kit-test-audit-<account-id>-us-east-2` (3 small audit files).
-  The cluster, VPC, load balancer, ECR repository, IAM roles and the demo secret were removed.
-- **Passport (throwaway org):** the proxy registration `passport-kit-test`, the namespace `passport-kit-test-test`, and the
-  resource group, secret reference, endpoint and grant inside it.
-- **The previous owner's laptop:** Terraform state, keys and the console login for that test are in `~/.passport-kit/passport-kit-test/`.
-  They are not in this repository. They are not needed, because the cluster is gone.
+- **AWS:** nothing is left. The cluster, VPC, load balancer, ECR repository, IAM roles, demo secret and the audit S3 bucket are deleted.
+- **Passport (throwaway org):** the test proxy registration `passport-kit-test`, and the namespace, resource group, secret reference,
+  endpoint and grant inside it, are deleted.
+- **Still in that Passport org, not from the kit:** older registrations from the local lab (`rpd311-lab-proxy`, `passport-proxy-local-dev`,
+  `passport-proxy-local-dev-py312`, `passport-proxy-local-dev-20261215`). They belong to the previous owner. Ignore them or delete them.
+- **The previous owner's laptop:** a stale Terraform state, keys and a console login are in `~/.passport-kit/passport-kit-test/`.
+  They are not in this repository, and nobody else needs them.
+
+If you run the kit, it creates the same things again. Use `down.sh`, and then delete the demo secret and the Passport objects by hand
+(see the kit README, "Cost and cleanup").
 
 ## Open items, in priority order
 
