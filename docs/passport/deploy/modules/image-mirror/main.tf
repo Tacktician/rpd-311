@@ -15,7 +15,7 @@ variable "force_delete" {
 
 resource "aws_ecr_repository" "proxy" {
   name                 = var.name
-  image_tag_mutability = "MUTABLE"
+  image_tag_mutability = "IMMUTABLE" # a tag cannot be overwritten; mirror a pinned version tag, not latest
   force_delete         = var.force_delete
   image_scanning_configuration { scan_on_push = true }
   encryption_configuration { encryption_type = "AES256" }

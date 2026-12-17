@@ -127,7 +127,9 @@ S3 and ECR storage. It takes 15–20 minutes to create. Run `down.sh` when you a
 - **The load balancer is public.** The chart warns about it. For real use, add the internal-scheme annotation.
 - **Bash 3.2 (macOS).** The scripts avoid empty-array expansion under `set -u`, which broke `down.sh` once. Keep that in
   mind when you edit them.
-- **Image mirror.** The ECR repository is created, but copying the proxy image into it is not scripted yet.
+- **Image mirror.** The ECR repository is created, but copying the proxy image into it is not scripted yet. Its tags are
+  immutable (a security scanner flagged mutable tags), so push a version tag such as `0.16.1` and set `PASSPORT_MIRROR_TAG`
+  to match; you cannot overwrite `latest`.
 
 ## What has been tested
 

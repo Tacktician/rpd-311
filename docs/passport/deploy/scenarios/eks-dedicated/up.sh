@@ -58,7 +58,7 @@ else warn "htpasswd not found, so the console stays off. Install apache2-utils (
 
 log "5/5 Helm install"
 if [ "${PASSPORT_USE_MIRROR:-}" = 1 ] && [ -n "$(out image_mirror)" ]; then
-  IMAGE_REPOSITORY="$(out image_mirror)"; IMAGE_TAG=latest; PULL_SECRETS="    []"
+  IMAGE_REPOSITORY="$(out image_mirror)"; IMAGE_TAG="${PASSPORT_MIRROR_TAG:-latest}"; PULL_SECRETS="    []"
   warn "run scenarios/../image-mirror step first so the ECR repository has the image (see the README)"
 else
   IMAGE_REPOSITORY="$REGISTRY_HOST/passport/passport-proxy"; IMAGE_TAG=latest; PULL_SECRETS="    - name: passport-registry"
