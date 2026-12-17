@@ -228,14 +228,19 @@ Two notes for anyone attempting it:
 
 ---
 
-## Passport lab (stretch goal)
+## Passport (stretch goals, independent of the API Catalog lessons)
 
-A second, independent lab uses this cluster to try **Postman Passport**: keep a Postman API key
-out of your shell and call `api.getpostman.com` through a Passport Proxy. A `Makefile` handles
-minikube, the sample app, keys, Vault and the Helm install, so you work in the Passport app and
-CLI instead of `kubectl`.
+This repository also holds material for **Postman Passport**, a proxy that lets you call an API without
+holding its key. None of it is needed for the API Catalog lessons.
 
-**→ [`docs/passport/PASSPORT.md`](docs/passport/PASSPORT.md)**
+- **Local lab.** Run a Passport Proxy next to this app on minikube. Call `api.getpostman.com` without the key in your shell.
+  A `Makefile` handles minikube, the sample app, keys, Vault and the Helm install.
+  **→ [`docs/passport/PASSPORT.md`](docs/passport/PASSPORT.md)**
+- **Deployment kit for AWS.** Terraform and scripts that install a Passport proxy on a new EKS cluster, send test traffic through
+  it and show the audit console. It does not use this app. Tested once on a real AWS account; see its status table.
+  **→ [`docs/passport/deploy/README.md`](docs/passport/deploy/README.md)**
+
+Taking over this repository? Read **[`HANDOFF.md`](HANDOFF.md)** first.
 
 ---
 

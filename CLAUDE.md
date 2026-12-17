@@ -32,6 +32,8 @@ rpd311/
 ├── docs/
 │   ├── api-catalog/CAPSTONE.md   Level 3 capstone (API Catalog, golden-path.sh)
 │   └── passport/                 Passport lab: PASSPORT.md, Makefile, Vault + Helm values, screenshots
+│       └── deploy/               Passport deployment kit for AWS (EKS): Terraform + scripts, does not use the app
+├── HANDOFF.md               Status, leftovers and open items from the previous owner. Read this first.
 ├── docker-compose.yml       Base deps (Postgres, Redis, LocalStack)
 ├── docker-compose.local.yml Local dev overrides
 └── CLAUDE.md                This file
@@ -184,6 +186,16 @@ Local toolchain notes (this machine only — the Docker builds are unaffected):
 - **Go**: the stack targets 1.22 (Dockerfile), but this macOS (Darwin 25.5) is too new for
   Go 1.22's linker — test binaries abort with a `missing LC_UUID` dyld error. Compilation
   under 1.22 is fine; to *run* tests/binary locally use Go ≥1.23. `go.mod` stays at 1.22.
+
+### Passport material (independent of the app and of the course lessons)
+
+- `docs/passport/PASSPORT.md` is a local lab (minikube). `docs/passport/deploy/` is a deployment kit that installs a Passport
+  proxy on its **own** EKS cluster. Its README has the quickstart, known gaps and a table of what was tested.
+- **Do not put the Passport proxy in `rpd311-prod`.** That cluster deliberately has no IRSA, Secrets Manager or External Secrets, so it stays
+  nearly identical to the minikube gate. The kit has its own cluster. Running the app on the kit's cluster is an idea in `HANDOFF.md`, not built.
+- The kit keeps its state, keys and console login in `~/.passport-kit/<name>/`, outside the repository. Never commit them. Never print the
+  Passport registry key (`PASSPORT_REGISTRY_KEY`).
+- `deploy-prod` is not set up in every copy of this repository. See `HANDOFF.md` for the steps.
 
 ### Build & run (entrypoints the Dockerfiles expect)
 
