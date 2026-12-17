@@ -1,0 +1,5 @@
+.terraform/
+*.tfstate*
+*.tfplan
+values.yaml
+.env

@@ -1,0 +1,72 @@
+# Helm overrides for chart 0.6.0 on EKS. up.sh renders the @PLACEHOLDERS@ and writes the result
+# to ~/.passport-kit/<name>/values.yaml. Everything not listed keeps the chart default.
+replicaCount: 2
+
+namespace:
+  create: false          # up.sh creates it, so the key and pull Secrets can exist first
+
+image:
+  repository: @IMAGE_REPOSITORY@
+  tag: "@IMAGE_TAG@"
+  pullSecrets:
+@PULL_SECRETS@
+
+proxy:
+  dataplaneCertSANs: "@DATA_HOST@"      # must contain the name developers connect to
+  managementHost: "@MGMT_HOST@"
+
+bundle:
+  allowedTeamIds: "@ORG_ID@"            # your Passport Organization ID (org_...)
+
+keys:
+  mode: existingSecret
+  existingSecret:
+    name: passport-keys
+
+# The secret store is AWS Secrets Manager, read with the pod's IAM role (IRSA).
+vault:
+  source: aws-secrets-manager
+  aws:
+    region: @REGION@
+    pathPrefix: "@SECRETS_PREFIX@"
+
+# The audit log goes to S3. The console and the secrets audit read it from there.
+audit:
+  sink: s3
+  s3:
+    bucket: @AUDIT_BUCKET@
+    region: @REGION@
+    prefix: audit
+  batch: { maxEvents: 500, flushMs: 5000, maxBuffered: 50000 }
+
+# Observe-only raw-secret detection: records the secret's type and a fingerprint, never the value.
+secretScan:
+  logMode: true
+
+console:
+  enabled: @CONSOLE_ENABLED@
+  user: "@CONSOLE_USER@"
+  passwordHashSecretRef: { name: console-auth, key: password-hash }
+
+serviceAccount:
+  create: true
+  name: @SERVICE_ACCOUNT@
+  annotations:
+    eks.amazonaws.com/role-arn: @PROXY_ROLE_ARN@
+
+# The data plane (mTLS on 8443) is a Network Load Balancer. The management port stays inside the
+# cluster unless you set PASSPORT_MGMT_HOST, which publishes only /ca.pem and /issue-cert.
+service:
+  type: LoadBalancer
+  annotations:
+    service.beta.kubernetes.io/aws-load-balancer-type: nlb
+    service.beta.kubernetes.io/aws-load-balancer-scheme: internet-facing
+
+ingress:
+  enabled: @INGRESS_ENABLED@
+  className: "@INGRESS_CLASS@"
+  host: "@MGMT_HOST@"
+  tls:
+@INGRESS_TLS@
+
+extraEnv: @EXTRA_ENV@
