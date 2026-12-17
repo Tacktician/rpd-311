@@ -181,10 +181,17 @@ jobs:
           # release — it pulled 1.35.1 unpinned — which makes the gate test a control
           # plane three minors ahead of what EKS actually runs. Bump both together.
           #
+          # --container-runtime=docker is required by the next step: it builds images with
+          # `minikube docker-env`, which needs a Docker daemon inside the node. minikube
+          # v1.39 switched its default runtime to containerd, so without this the build
+          # fails with "failed to inspect pulled image moby/buildkit ... 404 page not found".
+          # Keep it explicit so a future default change cannot break the gate again.
+          #
           # metrics-server backs the reports-service HPA — same reason the EKS stack
           # installs the metrics-server addon (infra/terraform/eks.tf).
           minikube start \
             --driver=docker \
+            --container-runtime=docker \
             --kubernetes-version=v1.32.0 \
             --cpus=max \
             --memory=5000mb \
