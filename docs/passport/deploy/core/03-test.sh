@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Course chapter 7 check: send real requests through the deployed proxy so they show up in the console.
+# Test: send real requests through the deployed proxy so they show up in the console.
 # Uses a private CLI directory ($STATE/cli) so your normal ~/.passport (and any local Docker proxy) is untouched.
 # Sends: one clean call, one call using the secret reference, and one call with a made-up GitHub-style
 # token (to show secret detection). Nothing real is sent.

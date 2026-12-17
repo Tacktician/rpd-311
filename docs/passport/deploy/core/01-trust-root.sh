@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Course chapter 2: create the two private keys the proxy needs before it starts.
+# Trust root: create the two private keys the proxy needs before it starts.
 #   ca-private-key.pem         the proxy uses it to issue certificates to developer machines
 #   reference-private-key.pem  the proxy uses it to decrypt secret references
 #   reference-public-key.pem   registered in Passport in the next step (this one is not secret)

@@ -23,7 +23,7 @@ keys:
   existingSecret:
     name: passport-keys
 
-# Chapter 4: the secret store is AWS Secrets Manager, read with the pod's IAM role (IRSA).
+# The secret store is AWS Secrets Manager, read with the pod's IAM role (IRSA).
 vault:
   source: aws-secrets-manager
   aws:

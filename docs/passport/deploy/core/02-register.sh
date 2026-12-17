@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Course chapters 6-7 and 10: tell Passport about this proxy, register one test API, create one secret
+# Registration: tell Passport about this proxy, register one test API, create one secret
 # reference to a made-up value in AWS Secrets Manager, and grant it to the logged-in admin.
 #
 # Needs: `passport login` done (the same session the CLI uses), the proxy installed by the scenario's

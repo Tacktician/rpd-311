@@ -43,7 +43,7 @@ variable "cluster_endpoint_public_access_cidrs" {
 }
 
 variable "namespace" {
-  description = "Kubernetes namespace the proxy runs in. The course uses 'passport'."
+  description = "Kubernetes namespace the proxy runs in. The default is 'passport'."
   type        = string
   default     = "passport"
 }
